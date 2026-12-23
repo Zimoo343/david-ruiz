@@ -4,10 +4,35 @@ import { SkillTag } from "@/components/common/SkillTag";
 import { PastExperience } from "@/components/past-experience";
 import { Profile } from "@/components/profile";
 import { SocialLinks } from "@/components/social-links";
-import { useContent } from "@/lib/i18n/LanguageProvider";
+import { useContent, useLanguage } from "@/lib/i18n/LanguageProvider";
+import { useEffect } from "react";
 
 const Resume = () => {
   const { profile, skills, ui } = useContent();
+  const { locale } = useLanguage();
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    const printTitle =
+      locale === "es" ? "DAVID_RUIZ_LARA_CV_ES" : "DAVID_RUIZ_LARA_CV_EN";
+
+    const handleBeforePrint = () => {
+      document.title = printTitle;
+    };
+
+    const handleAfterPrint = () => {
+      document.title = previousTitle;
+    };
+
+    window.addEventListener("beforeprint", handleBeforePrint);
+    window.addEventListener("afterprint", handleAfterPrint);
+
+    return () => {
+      window.removeEventListener("beforeprint", handleBeforePrint);
+      window.removeEventListener("afterprint", handleAfterPrint);
+      document.title = previousTitle;
+    };
+  }, [locale]);
 
   return (
     <PageWrapper className="flex flex-col lg:flex-row gap-8 relative">
