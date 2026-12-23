@@ -12,6 +12,12 @@ export const socialsContent: { en: SocialsSlice; es: SocialsSlice } = {
         hiddenForPrint: true,
       },
       {
+        title: "Portfolio",
+        subtitle: "david-ruiz.vercel.app",
+        url: "https://david-ruiz.vercel.app/",
+        printOnly: true,
+      },
+      {
         image: "/images/social/linkedin.webp",
         title: "LinkedIn",
         subtitle: "linkedin.com/in/zimoo343",
@@ -47,6 +53,12 @@ export const socialsContent: { en: SocialsSlice; es: SocialsSlice } = {
         url: "/resume",
         printOnClick: true,
         hiddenForPrint: true,
+      },
+      {
+        title: "Portafolio",
+        subtitle: "david-ruiz.vercel.app",
+        url: "https://david-ruiz.vercel.app/",
+        printOnly: true,
       },
       {
         image: "/images/social/linkedin.webp",
